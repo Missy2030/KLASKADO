@@ -1,0 +1,54 @@
+# ================================================
+# ngrok.yml — Configuration WaveTalk Édu
+# Emplacement : ~/.config/ngrok/ngrok.yml
+#   OU copiez-le dans le dossier du projet
+#   et lancez avec : ngrok start --config ngrok.yml wavetalk
+# ================================================
+
+version: "3"
+
+# Remplacez par votre authtoken ngrok
+# Récupérez-le sur : https://dashboard.ngrok.com/get-started/your-authtoken
+authtoken: VOTRE_AUTHTOKEN_ICI
+
+tunnels:
+  wavetalk:
+    proto: http
+    addr: 1000          # ← Votre port (ici 1000 d'après ngrok screenshot)
+    
+    # Ces headers sont ESSENTIELS pour ngrok :
+    # 1. Supprime la page d'avertissement interstitielle de ngrok
+    # 2. Permet aux audios et fetch() de fonctionner correctement
+    request_header:
+      add:
+        - "ngrok-skip-browser-warning: true"
+
+# ================================================
+# COMMANDES UTILES :
+# ================================================
+#
+# Lancer avec cette config :
+#   ngrok start --config ~/.config/ngrok/ngrok.yml wavetalk
+#
+# OU lancer directement sans config (version courte) :
+#   ngrok http 1000 --request-header-add="ngrok-skip-browser-warning: true"
+#
+# ================================================
+# POURQUOI LE 404 sur "/" ?
+# ================================================
+#
+# Ton serveur Apache/PHP est configuré pour servir
+# les fichiers depuis /public/ mais ngrok pointe vers
+# la RACINE du serveur (localhost:1000/).
+#
+# Si l'URL https://xxx.ngrok-free.app/ retourne 404,
+# c'est normal — dis à tes utilisateurs d'aller sur :
+#   https://xxx.ngrok-free.app/public/
+#
+# Pour que "/" redirige automatiquement vers "/public/",
+# ajoute ce fichier à la RACINE de ton projet :
+#
+#   Fichier : /index.php (à la racine du projet, pas dans /public/)
+#   Contenu :  <?php header('Location: /public/'); exit;
+#
+# ================================================

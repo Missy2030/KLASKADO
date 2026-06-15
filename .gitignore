@@ -1,0 +1,30 @@
+# Sensible
+private/db_connection.php
+private/config.php
+.env
+
+# Uploads (vidéos, audios, miniatures - trop lourds pour Git)
+public/uploads/videos/
+public/uploads/audio/
+public/uploads/thumbnails/
+
+# Sessions PHP
+sessions/
+*.session
+
+# Logs
+*.log
+error_log
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Dossiers temporaires
+tmp/
+temp/

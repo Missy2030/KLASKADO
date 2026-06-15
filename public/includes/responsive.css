@@ -1,0 +1,121 @@
+/* =========================
+   TABLETTE
+========================= */
+
+@media (max-width:1024px){
+
+    .stats-grid,
+    .stats-grid-cert,
+    .mc-stats,
+    .rate-cards,
+    .wt-grid-4{
+        grid-template-columns:repeat(2,1fr)!important;
+    }
+
+    .dashboard-grid{
+        grid-template-columns:1fr!important;
+    }
+
+    .cert-grid,
+    .mc-grid{
+        grid-template-columns:repeat(2,1fr)!important;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:768px){
+
+    body{
+        overflow-x:hidden;
+    }
+
+    .dashboard,
+    .wt-main,
+    .mc-body,
+    .cert-hero-content,
+    .coins-header-inner,
+    .ph-in{
+        padding-left:16px!important;
+        padding-right:16px!important;
+    }
+
+    h1{
+        font-size:1.8rem!important;
+    }
+
+    h2{
+        font-size:1.4rem!important;
+    }
+
+    /* Toutes les stats */
+
+    .stats-grid,
+    .stats-grid-cert,
+    .mc-stats,
+    .rate-cards,
+    .wt-grid-4{
+        grid-template-columns:1fr!important;
+    }
+
+    /* Toutes les grilles */
+
+    .dashboard-grid,
+    .cert-grid,
+    .mc-grid{
+        grid-template-columns:1fr!important;
+    }
+
+    /* Headers */
+
+    .ph-in,
+    .mc-title,
+    .cert-hero-content{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    /* Toolbars */
+
+    .mc-toolbar{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .filter-tabs{
+        width:100%;
+        overflow-x:auto;
+        flex-wrap:nowrap;
+    }
+
+    /* Cartes */
+
+    .stat-card,
+    .mcs-card,
+    .cert-card,
+    .sub-card,
+    .rate-card{
+        width:100%;
+    }
+
+    /* Boutons */
+
+    .btn,
+    button[type="submit"]{
+        width:100%;
+    }
+
+    /* Formulaires */
+
+    input,
+    select,
+    textarea{
+        width:100%;
+        font-size:16px;
+    }
+
+}

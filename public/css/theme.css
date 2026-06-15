@@ -1,0 +1,214 @@
+/**
+ * SYSTÈME DE THÈME CLAIR/SOMBRE - WAVETALK ÉDU
+ * Couleurs calmes optimisées pour la lecture
+ */
+
+:root {
+    /* ========================================
+       COULEURS CALMES - MODE CLAIR (par défaut)
+       ======================================== */
+    
+    /* Couleurs principales - Palette apaisante */
+    --primary: #5B8DBE;           /* Bleu doux, apaisant */
+    --primary-hover: #4A7AA8;
+    --primary-light: #E3F2FD;
+    
+    --secondary: #7ECDA5;         /* Vert menthe, repos visuel */
+    --secondary-hover: #68B88F;
+    --secondary-light: #E8F5E9;
+    
+    --accent: #E8A87C;            /* Pêche douce */
+    --accent-hover: #D89666;
+    --accent-light: #FFF3E0;
+    
+    /* Arrière-plans */
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F5F1E8;      /* Beige crème, doux pour les yeux */
+    --bg-card: #FFFFFF;
+    --bg-hover: #F0EDE5;
+    
+    /* Textes */
+    --text-primary: #2D3748;      /* Gris foncé, lisible */
+    --text-secondary: #4A5568;    /* Gris ardoise */
+    --text-tertiary: #718096;     /* Gris moyen */
+    --text-disabled: #A0AEC0;
+    
+    /* Bordures */
+    --border-light: #E2E8F0;
+    --border-medium: #CBD5E1;
+    
+    /* États */
+    --success: #7ECDA5;
+    --error: #E07A7A;             /* Rouge doux */
+    --warning: #F6C27E;           /* Ambre doux */
+    --info: #5B8DBE;
+    
+    /* Ombres douces */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] {
+    /* ========================================
+       MODE SOMBRE - Couleurs reposantes
+       ======================================== */
+    
+    --primary: #6FA8DC;           /* Bleu clair doux */
+    --primary-hover: #5B92C8;
+    --primary-light: #1E3A5F;
+    
+    --secondary: #8DD4B3;         /* Vert menthe clair */
+    --secondary-hover: #79C09F;
+    --secondary-light: #1E4D3A;
+    
+    --accent: #F4B084;            /* Pêche lumineuse */
+    --accent-hover: #E09C70;
+    --accent-light: #4A2F1E;
+    
+    /* Arrière-plans sombres */
+    --bg-primary: #1A202C;        /* Gris très foncé */
+    --bg-secondary: #2D3748;      /* Gris charbon */
+    --bg-card: #374151;           /* Gris ardoise */
+    --bg-hover: #4A5568;
+    
+    /* Textes clairs */
+    --text-primary: #F7FAFC;      /* Blanc cassé */
+    --text-secondary: #E2E8F0;
+    --text-tertiary: #CBD5E1;
+    --text-disabled: #718096;
+    
+    /* Bordures sombres */
+    --border-light: #4A5568;
+    --border-medium: #718096;
+    
+    /* États mode sombre */
+    --success: #8DD4B3;
+    --error: #E88888;
+    --warning: #F8D086;
+    --info: #6FA8DC;
+    
+    /* Ombres mode sombre */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* ========================================
+   APPLICATION DES COULEURS
+   ======================================== */
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Boutons */
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-secondary {
+    background: var(--secondary);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: var(--secondary-hover);
+}
+
+/* Cartes */
+.card {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-md);
+}
+
+/* Navigation */
+nav, header {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-light);
+}
+
+/* Dégradés doux */
+.gradient-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+}
+
+.gradient-secondary {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+}
+
+/* ========================================
+   BOUTON TOGGLE THÈME
+   ======================================== */
+
+.theme-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    z-index: 9999;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    background: var(--primary-hover);
+}
+
+.theme-toggle-icon {
+    font-size: 1.8rem;
+}
+
+/* Animations de transition */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ========================================
+   ACCESSIBILITÉ - Contraste optimal
+   ======================================== */
+
+/* Assure un contraste minimum 4.5:1 */
+[data-theme="dark"] .text-low-contrast {
+    color: var(--text-secondary);
+}
+
+/* Focus visible */
+*:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+    .theme-toggle {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .theme-toggle-icon {
+        font-size: 1.4rem;
+    }
+}

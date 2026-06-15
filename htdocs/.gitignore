@@ -1,0 +1,18 @@
+# Base de données — NE JAMAIS publier
+private/db_connection.php
+
+# Fichiers médias lourds
+public/uploads/videos/
+public/audio/
+public/uploads/audio/
+*.m4a
+*.mp4
+*.mp3
+*.wav
+
+# Dépendances
+vendor/
+
+# Fichiers système
+.DS_Store
+*.log

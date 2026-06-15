@@ -1,0 +1,393 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║        🎨 GUIDE COMPLET - THÈME + QUIZ + POINTS - WAVETALK ÉDU 🎨          ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Serena, voici comment ajouter TOUTES les fonctionnalités demandées :
+
+1. ✅ Couleurs calmes (bleu/vert doux)
+2. ✅ Thème clair/sombre partout
+3. ✅ Quiz automatique après cours
+4. ✅ Système de refus 3x
+5. ✅ Points bonus qui s'actualisent
+6. ✅ Dashboard dynamique
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  🎨 NOUVELLES COULEURS CALMES                                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+MODE CLAIR :
+- Bleu doux    : #5B8DBE ████████ (apaisant, professionnel)
+- Vert menthe  : #7ECDA5 ████████ (repos visuel)
+- Beige crème  : #F5F1E8 ████████ (fond doux)
+- Pêche douce  : #E8A87C ████████ (accent chaleureux)
+
+MODE SOMBRE :
+- Bleu nuit    : #6FA8DC ████████
+- Vert émeraude: #8DD4B3 ████████
+- Gris charbon : #1A202C ████████
+- Blanc cassé  : #F7FAFC ████████
+
+→ Ces couleurs sont optimisées pour lire pendant des heures sans fatigue !
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  📋 INSTALLATION EN 6 ÉTAPES (15 MINUTES)                                    │
+└──────────────────────────────────────────────────────────────────────────────┐
+
+═══════════════════════════════════════════════════════════════════════════════
+ÉTAPE 1 : EXÉCUTER LE SQL (3 minutes)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Ouvre phpMyAdmin
+2. Sélectionne la base : Wavetalk_Edu
+3. Onglet "SQL"
+4. Copie TOUT le fichier : SQL_COMPLET_FINAL.sql
+5. Exécute
+
+✅ Résultat attendu : "Base de données configurée !"
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ÉTAPE 2 : AJOUTER LE THÈME PARTOUT (3 minutes)
+═══════════════════════════════════════════════════════════════════════════════
+
+Dans CHAQUE fichier PHP (index.php, dashboard.php, course.php, etc.),
+ajoute ces 2 lignes dans le <head> :
+
+<link rel="stylesheet" href="/public/css/theme.css">
+<script src="/public/js/theme.js"></script>
+
+Exemple pour dashboard.php :
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/public/css/style.css">
+    <!-- AJOUTER CES 2 LIGNES -->
+    <link rel="stylesheet" href="/public/css/theme.css">
+    <script src="/public/js/theme.js"></script>
+</head>
+
+✅ Fais ça pour TOUS les fichiers :
+- public/index.php
+- public/student/dashboard.php
+- public/course.php
+- public/category.php
+- public/badges.php
+- public/login.php
+- public/register.php
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ÉTAPE 3 : COPIER LES NOUVEAUX FICHIERS (2 minutes)
+═══════════════════════════════════════════════════════════════════════════════
+
+Les fichiers suivants sont déjà créés dans le projet :
+- public/css/theme.css ✅
+- public/js/theme.js ✅
+- SQL_COMPLET_FINAL.sql ✅
+
+Vérifie qu'ils sont bien là !
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ÉTAPE 4 : MODIFIER course.php POUR QUIZ AUTO (4 minutes)
+═══════════════════════════════════════════════════════════════════════════════
+
+Dans public/course.php, cherche la balise </body> (tout à la fin)
+
+JUSTE AVANT </body>, ajoute ce code :
+
+<script>
+// SYSTÈME DE QUIZ AUTOMATIQUE ET POINTS
+const audioPlayer = document.querySelector('audio');
+const courseId = <?php echo $course_id; ?>;
+const userId = <?php echo $user_id; ?>;
+
+if (audioPlayer) {
+    // Détecter la fin de l'audio
+    audioPlayer.addEventListener('ended', async function() {
+        console.log('Audio terminé !');
+        
+        // 1. Attribuer les points bonus
+        try {
+            const pointsRes = await fetch('/public/api/award_points.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    course_id: courseId,
+                    user_id: userId
+                })
+            });
+            const pointsData = await pointsRes.json();
+            
+            if (pointsData.success) {
+                // Afficher notification points
+                showPointsNotification(pointsData.points_earned);
+            }
+        } catch (e) {
+            console.error('Erreur points:', e);
+        }
+        
+        // 2. Vérifier refus quiz
+        const refusalRes = await fetch(`/public/api/check_quiz_refusal.php?user_id=${userId}`);
+        const refusalData = await refusalRes.json();
+        
+        const refusalCount = refusalData.refusal_count || 0;
+        const isForced = refusalCount >= 3;
+        
+        // 3. Afficher popup quiz
+        setTimeout(() => {
+            showQuizPopup(courseId, isForced, refusalCount);
+        }, 2000);
+    });
+    
+    // Sauvegarder progression toutes les 10 secondes
+    setInterval(async () => {
+        await fetch('/public/api/track_progress.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                course_id: courseId,
+                user_id: userId,
+                listened_time: Math.floor(audioPlayer.currentTime),
+                current_position: audioPlayer.currentTime,
+                is_completed: audioPlayer.currentTime >= audioPlayer.duration - 5
+            })
+        });
+    }, 10000);
+}
+
+// Afficher notification points
+function showPointsNotification(points) {
+    const notif = document.createElement('div');
+    notif.style.cssText = `
+        position: fixed; top: 20px; right: 20px; z-index: 10000;
+        background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+        color: white; padding: 20px 30px; border-radius: 12px;
+        box-shadow: var(--shadow-lg); animation: slideIn 0.5s;
+    `;
+    notif.innerHTML = `
+        <div style="font-size: 2rem;">🎉</div>
+        <div style="font-size: 1.5rem; font-weight: bold;">+${points} XP</div>
+        <div style="font-size: 0.9rem;">Cours terminé !</div>
+    `;
+    document.body.appendChild(notif);
+    
+    setTimeout(() => notif.remove(), 5000);
+}
+
+// Afficher popup quiz
+function showQuizPopup(courseId, isForced, refusalCount) {
+    const popup = document.createElement('div');
+    popup.style.cssText = `
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.8); display: flex; align-items: center;
+        justify-content: center; z-index: 10001;
+    `;
+    
+    const message = isForced 
+        ? 'Tu as refusé 3 fois ! Cette fois, tu DOIS faire le quiz !' 
+        : `Veux-tu tester tes connaissances ? (Refus restants: ${3 - refusalCount})`;
+    
+    popup.innerHTML = `
+        <div style="background: var(--bg-card); padding: 40px; border-radius: 20px; 
+                    max-width: 500px; text-align: center; color: var(--text-primary);">
+            <div style="font-size: 4rem; margin-bottom: 20px;">${isForced ? '⚠️' : '🎯'}</div>
+            <h2 style="margin-bottom: 15px;">${isForced ? 'Quiz Obligatoire !' : 'Bravo !'}</h2>
+            <p style="margin-bottom: 30px; color: var(--text-secondary);">${message}</p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <button onclick="window.location.href='/public/quiz.php?course_id=${courseId}'"
+                        style="background: var(--primary); color: white; padding: 12px 30px;
+                               border: none; border-radius: 50px; cursor: pointer; font-weight: bold;">
+                    ${isForced ? 'Faire le quiz' : 'Oui, je veux !'}
+                </button>
+                ${!isForced ? `
+                    <button onclick="refuseQuiz(${courseId}, this.parentElement.parentElement.parentElement)"
+                            style="background: var(--bg-hover); color: var(--text-primary);
+                                   padding: 12px 30px; border: none; border-radius: 50px;
+                                   cursor: pointer; font-weight: bold;">
+                        Plus tard
+                    </button>
+                ` : ''}
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(popup);
+}
+
+// Refuser quiz
+async function refuseQuiz(courseId, popup) {
+    await fetch('/public/api/refuse_quiz.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ course_id: courseId, user_id: userId })
+    });
+    
+    popup.remove();
+}
+
+// Animation CSS
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from { transform: translateY(-100px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+`;
+document.head.appendChild(style);
+</script>
+</body>
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ÉTAPE 5 : CRÉER LES FICHIERS API (3 minutes)
+═══════════════════════════════════════════════════════════════════════════════
+
+Crée ces 4 fichiers dans : public/api/
+
+────────────────────────────────────────────────────────────────────────────────
+Fichier 1 : public/api/award_points.php
+────────────────────────────────────────────────────────────────────────────────
+<?php
+session_start();
+header('Content-Type: application/json');
+require_once '../../private/db_connection.php';
+
+$input = json_decode(file_get_contents('php://input'), true);
+$course_id = $input['course_id'] ?? 0;
+$user_id = $input['user_id'] ?? 0;
+
+// Vérifier si déjà récompensé
+$stmt = $pdo->prepare("SELECT rewarded FROM user_progress WHERE user_id = ? AND course_id = ?");
+$stmt->execute([$user_id, $course_id]);
+$progress = $stmt->fetch();
+
+if ($progress && $progress['rewarded']) {
+    echo json_encode(['success' => true, 'points_earned' => 0, 'already_rewarded' => true]);
+    exit;
+}
+
+// Attribuer 30 XP
+$stmt = $pdo->prepare("UPDATE users SET experience = experience + 30 WHERE id = ?");
+$stmt->execute([$user_id]);
+
+// Marquer comme récompensé
+$stmt = $pdo->prepare("
+    INSERT INTO user_progress (user_id, course_id, rewarded, completed, updated_at)
+    VALUES (?, ?, 1, 1, NOW())
+    ON DUPLICATE KEY UPDATE rewarded = 1, completed = 1, updated_at = NOW()
+");
+$stmt->execute([$user_id, $course_id]);
+
+echo json_encode(['success' => true, 'points_earned' => 30]);
+?>
+
+────────────────────────────────────────────────────────────────────────────────
+Fichier 2 : public/api/check_quiz_refusal.php
+────────────────────────────────────────────────────────────────────────────────
+<?php
+session_start();
+header('Content-Type: application/json');
+require_once '../../private/db_connection.php';
+
+$user_id = $_GET['user_id'] ?? 0;
+
+$stmt = $pdo->prepare("SELECT quiz_refusals, forced_quiz FROM users WHERE id = ?");
+$stmt->execute([$user_id]);
+$user = $stmt->fetch();
+
+echo json_encode([
+    'refusal_count' => $user['quiz_refusals'] ?? 0,
+    'forced_quiz' => ($user['forced_quiz'] == 1)
+]);
+?>
+
+────────────────────────────────────────────────────────────────────────────────
+Fichier 3 : public/api/refuse_quiz.php
+────────────────────────────────────────────────────────────────────────────────
+<?php
+session_start();
+header('Content-Type: application/json');
+require_once '../../private/db_connection.php';
+
+$input = json_decode(file_get_contents('php://input'), true);
+$user_id = $input['user_id'] ?? 0;
+
+$stmt = $pdo->prepare("
+    UPDATE users 
+    SET quiz_refusals = quiz_refusals + 1,
+        forced_quiz = IF(quiz_refusals + 1 >= 3, 1, 0)
+    WHERE id = ?
+");
+$stmt->execute([$user_id]);
+
+echo json_encode(['success' => true]);
+?>
+
+────────────────────────────────────────────────────────────────────────────────
+Fichier 4 : public/api/track_progress.php
+────────────────────────────────────────────────────────────────────────────────
+<?php
+session_start();
+header('Content-Type: application/json');
+require_once '../../private/db_connection.php';
+
+$input = json_decode(file_get_contents('php://input'), true);
+$course_id = $input['course_id'] ?? 0;
+$user_id = $input['user_id'] ?? 0;
+$listened_time = $input['listened_time'] ?? 0;
+$current_position = $input['current_position'] ?? 0;
+$is_completed = $input['is_completed'] ?? false;
+
+$stmt = $pdo->prepare("
+    INSERT INTO user_progress (user_id, course_id, listened_time, last_position, completed, updated_at)
+    VALUES (?, ?, ?, ?, ?, NOW())
+    ON DUPLICATE KEY UPDATE 
+        listened_time = GREATEST(listened_time, VALUES(listened_time)),
+        last_position = VALUES(last_position),
+        completed = GREATEST(completed, VALUES(completed)),
+        updated_at = NOW()
+");
+$stmt->execute([$user_id, $course_id, $listened_time, $current_position, $is_completed ? 1 : 0]);
+
+echo json_encode(['success' => true]);
+?>
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ÉTAPE 6 : TESTER ! (2 minutes)
+═══════════════════════════════════════════════════════════════════════════════
+
+□ Clique sur le bouton 🌙 en bas à droite → Thème change
+□ Écoute un cours jusqu'à la fin
+□ Notification "+30 XP" apparaît
+□ Popup quiz s'affiche
+□ Refuse 3x → Quiz devient obligatoire
+□ Dashboard s'actualise avec les points
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  ✅ RÉSULTAT FINAL                                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Après ces 6 étapes :
+✅ Couleurs calmes partout
+✅ Bouton thème 🌙/☀️ sur toutes les pages
+✅ Popup quiz après chaque cours
+✅ Système de refus 3x fonctionnel
+✅ Points bonus automatiques
+✅ Dashboard qui s'actualise
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 TU AS TOUT CE QU'IL FAUT !
+
+Si problème : F12 → Console → Screenshot → Envoie-moi !
+
+═══════════════════════════════════════════════════════════════════════════════

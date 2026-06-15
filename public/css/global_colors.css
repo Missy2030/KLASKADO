@@ -1,0 +1,331 @@
+/**
+ * 🎨 WAVETALK ÉDU - global_colors.css CORRIGÉ
+ * Ce fichier COMPLÈTE style.css sans tout écraser
+ * Il ne force PAS de !important sur les couleurs de texte et fond
+ */
+
+/* ============================================
+   VARIABLES CSS PROPRES (sans conflit)
+   ============================================ */
+:root {
+    /* Palette principale */
+    --wt-primary:    #5B8DBE;   /* Bleu doux */
+    --wt-secondary:  #7ECDA5;   /* Vert menthe */
+    --wt-accent:     #E8A87C;   /* Pêche / orange doux */
+    --wt-warning:    #F59E0B;   /* Jaune badges */
+    --wt-danger:     #EF4444;   /* Rouge erreur */
+    --wt-success:    #10B981;   /* Vert succès */
+
+    /* Dégradés */
+    --wt-gradient:   linear-gradient(135deg, #5B8DBE 0%, #7ECDA5 100%);
+    --wt-gradient-warm: linear-gradient(135deg, #E8A87C 0%, #F59E0B 100%);
+
+    /* Textes (mode clair) */
+    --wt-text:       #2D3748;
+    --wt-text-light: #4A5568;
+    --wt-text-muted: #718096;
+
+    /* Fonds (mode clair) */
+    --wt-bg:         #FFFFFF;
+    --wt-bg-alt:     #F5F1E8;
+    --wt-bg-card:    #FFFFFF;
+    --wt-border:     #E2E8F0;
+}
+
+/* Mode sombre */
+[data-theme="dark"] {
+    --wt-primary:    #6FA8DC;
+    --wt-secondary:  #8DD4B3;
+    --wt-accent:     #F4B084;
+    --wt-text:       #F7FAFC;
+    --wt-text-light: #E2E8F0;
+    --wt-text-muted: #CBD5E1;
+    --wt-bg:         #1A202C;
+    --wt-bg-alt:     #2D3748;
+    --wt-bg-card:    #2D3748;
+    --wt-border:     #4A5568;
+}
+
+/* ============================================
+   BODY & FOND DE PAGE
+   ============================================ */
+body {
+    background-color: var(--wt-bg-alt);
+    color: var(--wt-text);
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.navbar {
+    background: rgba(255, 255, 255, 0.97) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--wt-border) !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+[data-theme="dark"] .navbar {
+    background: rgba(26, 32, 44, 0.97) !important;
+    border-bottom: 1px solid var(--wt-border) !important;
+}
+
+.nav-link {
+    color: var(--wt-text) !important;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--wt-primary) !important;
+    background: rgba(91, 141, 190, 0.1);
+}
+
+.logo span {
+    color: var(--wt-text) !important;
+}
+
+[data-theme="dark"] .logo span {
+    color: var(--wt-text) !important;
+}
+
+/* ============================================
+   BOUTONS — styles propres, pas de !important global
+   ============================================ */
+.btn-outline {
+    background: transparent !important;
+    color: var(--wt-primary) !important;
+    border: 2px solid var(--wt-primary) !important;
+}
+
+.btn-outline:hover {
+    background: var(--wt-primary) !important;
+    color: white !important;
+}
+
+/* ============================================
+   CARTES
+   ============================================ */
+.card,
+.course-card,
+.stat-card,
+.stat-card-mini,
+.badge-card,
+.timeline-content {
+    background: var(--wt-bg-card) !important;
+    border-color: var(--wt-border) !important;
+    color: var(--wt-text) !important;
+}
+
+/* ============================================
+   DASHBOARD SECTION
+   ============================================ */
+.dashboard-section {
+    background: var(--wt-bg-card);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 30px;
+    border: 1px solid var(--wt-border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+[data-theme="dark"] .dashboard-section {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.dashboard-section h2 {
+    color: var(--wt-text) !important;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ============================================
+   TEXTES - lisibles en clair ET sombre
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--wt-text) !important;
+}
+
+/* Surcharge h1 gradient seulement hors des headers colorés */
+main h1 {
+    background: var(--wt-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Dans les headers colorés, le texte doit rester blanc */
+header h1,
+.badges-header h1,
+.cert-header h1,
+[style*="linear-gradient"] h1,
+[style*="background: linear"] h1 {
+    background: none !important;
+    -webkit-text-fill-color: white !important;
+    color: white !important;
+}
+
+p {
+    color: var(--wt-text-light) !important;
+}
+
+/* ============================================
+   STAT CARDS (dashboard)
+   ============================================ */
+.stat-card-mini .stat-value {
+    color: var(--wt-text) !important;
+    font-weight: 700;
+}
+
+.stat-card-mini .stat-label {
+    color: var(--wt-text-muted) !important;
+}
+
+/* ============================================
+   COURS EN PROGRESSION (dashboard)
+   ============================================ */
+.course-progress-item {
+    background: var(--wt-bg-card);
+    border: 1px solid var(--wt-border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    transition: all 0.2s;
+}
+
+.course-progress-item:hover {
+    border-color: var(--wt-primary);
+    box-shadow: 0 4px 12px rgba(91,141,190,0.12);
+}
+
+.course-progress-item .course-title {
+    color: var(--wt-text) !important;
+    font-weight: 600;
+}
+
+.course-progress-item .course-meta {
+    color: var(--wt-text-muted) !important;
+    font-size: 0.85rem;
+}
+
+/* ============================================
+   BADGES (section dashboard + page badges)
+   ============================================ */
+.badge-card {
+    color: var(--wt-text) !important;
+}
+
+.badge-name,
+.badge-card h3 {
+    color: var(--wt-text) !important;
+}
+
+.badge-desc,
+.badge-card p {
+    color: var(--wt-text-muted) !important;
+}
+
+/* ============================================
+   BARRE DE PROGRESSION
+   ============================================ */
+.progress-bar,
+.progress-fill {
+    background: var(--wt-gradient) !important;
+}
+
+/* ============================================
+   INPUTS & FORMULAIRES
+   ============================================ */
+input:not([type="range"]),
+textarea,
+select {
+    background: var(--wt-bg-card) !important;
+    color: var(--wt-text) !important;
+    border: 1px solid var(--wt-border) !important;
+    border-radius: 8px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--wt-primary) !important;
+    box-shadow: 0 0 0 3px rgba(91,141,190,0.15) !important;
+    outline: none;
+}
+
+/* ============================================
+   TABLEAUX
+   ============================================ */
+.table th {
+    background: var(--wt-bg-alt) !important;
+    color: var(--wt-text) !important;
+    border-bottom: 1px solid var(--wt-border) !important;
+}
+
+.table td {
+    color: var(--wt-text-light) !important;
+    border-bottom: 1px solid var(--wt-border) !important;
+}
+
+.table tr:hover {
+    background: rgba(91,141,190,0.05) !important;
+}
+
+/* ============================================
+   TIMELINE ACTIVITÉ RÉCENTE
+   ============================================ */
+.timeline-content {
+    color: var(--wt-text-light) !important;
+}
+
+.timeline-date {
+    color: var(--wt-text-muted) !important;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+    background: #1e293b !important;
+    color: #94a3b8 !important;
+}
+
+footer p,
+footer span,
+footer a {
+    color: #94a3b8 !important;
+}
+
+/* ============================================
+   MODALE (quiz obligatoire, etc.)
+   ============================================ */
+.modal-content {
+    background: var(--wt-bg-card) !important;
+    color: var(--wt-text) !important;
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--wt-border) !important;
+}
+
+.modal-body p,
+.modal-body span {
+    color: var(--wt-text-light) !important;
+}
+
+/* ============================================
+   SUPPRESSION DES SURCHARGES DESTRUCTIVES
+   L'ancien global_colors.css écrasait TOUT avec
+   [style*="#..."] { background: var(...) !important }
+   Ce fichier ne fait PAS ça.
+   ============================================ */
