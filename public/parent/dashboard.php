@@ -162,7 +162,7 @@ include '../includes/navbar.php';
 
     <div class="child-actions">
         <a href="view_student.php?student_id=<?php echo $sid;?>" class="wt-btn wt-btn-primary"><i class="fas fa-chart-line"></i> Détails</a>
-        <a href="../switch_account.php?switch_to=student&target_id=<?php echo $sid;?>" class="wt-btn wt-btn-outline"><i class="fas fa-eye"></i> Voir son espace</a>
+        <a href="/../switch_account.php?switch_to=student&target_id=<?php echo $sid;?>" class="wt-btn wt-btn-outline"><i class="fas fa-eye"></i> Voir son espace</a>
     </div>
 </div>
 <?php endforeach;?>

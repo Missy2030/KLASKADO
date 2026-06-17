@@ -1,5 +1,5 @@
 <?php
-require_once '../../private/db_connection.php';
+require_once __DIR__ . '/../private/db_connection.php';
 if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'admin') { header('Location: ../login.php'); exit(); }
 
 try {

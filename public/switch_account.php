@@ -1,9 +1,10 @@
 <?php
-require_once 'private/db_connection.php';
+// switch_account.php - Version avec chemins absolus
+require_once __DIR__ . '/private/db_connection.php';
 
 // Vérifier connexion
 if (!isset($_SESSION['user_id'])) {
-    header('Location: login.php');
+    header('Location: /login.php');
     exit();
 }
 
@@ -36,16 +37,16 @@ if (isset($_GET['switch_to']) && isset($_GET['target_id'])) {
             
             // Passer à l'identité de l'enfant
             $_SESSION['user_id'] = $target_user['id'];
-            $_SESSION['user_name'] = $target_user['first_name'];
+            $_SESSION['user_name'] = $target_user['first_name'] . ' ' . ($target_user['last_name'] ?? '');
             $_SESSION['user_role'] = 'student';
             $_SESSION['is_switched'] = true;
             
-            // Redirection vers le dashboard élève
-            header('Location: student/dashboard.php');
+            // Redirection avec chemin absolu
+            header('Location: /student/dashboard.php');
             exit();
         } else {
             $_SESSION['error'] = "Vous n'êtes pas autorisé à accéder à ce compte.";
-            header('Location: parent/dashboard.php');
+            header('Location: /parent/dashboard.php');
             exit();
         }
     }
@@ -66,11 +67,11 @@ if (isset($_GET['switch_back']) && isset($_SESSION['original_user_id'])) {
     
     $_SESSION['success'] = "Vous êtes de retour sur votre compte parent.";
     
-    header('Location: parent/dashboard.php');
+    header('Location: /parent/dashboard.php');
     exit();
 }
 
 // Redirection par défaut
-header('Location: index.php');
+header('Location: /index.php');
 exit();
 ?>

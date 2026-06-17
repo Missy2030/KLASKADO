@@ -684,13 +684,13 @@ include '../includes/navbar.php'; ?>
                             <i class="fas fa-book"></i>
                             <h4>Aucun cours commencé</h4>
                             <p>Commencez votre premier cours dès maintenant !</p>
-                            <a href="../category.php" class="btn-primary-sm btn-sm" style="display: inline-block; margin-top: 12px;">Explorer les cours</a>
+                            <a href="category.php" class="btn-primary-sm btn-sm" style="display: inline-block; margin-top: 12px;">Explorer les cours</a>
                         </div>
                     <?php else: ?>
                         <?php foreach ($courses as $c):
                             $pct = $c['is_completed'] ? 100 : min(95, round(($c['listened_time'] / 3600) * 100));
                         ?>
-                            <div class="course-item" onclick="location.href='../course.php?id=<?php echo $c['id']; ?>'">
+                            <div class="course-item" onclick="location.href='course.php?id=<?php echo $c['id']; ?>'">
                                 <div class="course-icon"><i class="fas fa-graduation-cap"></i></div>
                                 <div class="course-info">
                                     <h4><?php echo htmlspecialchars($c['title']); ?></h4>
